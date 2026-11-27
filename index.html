@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastout — paste your terminal into any AI</title>
-<meta name="description" content="Lastout copies the last command's output — cleaned up, condensed and with recognized secrets redacted — so you can paste it into ChatGPT or Claude without selecting text.">
+<title>Lastout: copy terminal output for ChatGPT &amp; Claude on macOS</title>
+<meta name="description" content="Lastout is a macOS menu bar app and CLI that copies your last terminal command's output, cleaned up and with recognized secrets redacted, for ChatGPT or Claude.">
 <link rel="canonical" href="https://lastout.dev/">
 <!-- Link previews (X, Slack, iMessage, WeChat, Jike). og.jpg is rendered from promo/src/premium/Og.tsx. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lastout">
 <meta property="og:url" content="https://lastout.dev/">
-<meta property="og:title" content="Lastout — paste your terminal into any AI">
+<meta property="og:title" content="Lastout: copy terminal output for ChatGPT &amp; Claude on macOS">
 <meta property="og:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS, $29 once, free for 14 days.">
 <meta property="og:image" content="https://lastout.dev/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,9 +18,90 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lastout: the last thing your terminal said, ready to paste. ⌃⌥⌘C.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lastout — paste your terminal into any AI">
+<meta name="twitter:title" content="Lastout: copy terminal output for ChatGPT &amp; Claude on macOS">
 <meta name="twitter:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS, $29 once, free for 14 days.">
 <meta name="twitter:image" content="https://lastout.dev/og.jpg">
+<!-- What search engines and AI answers read about the product; the FAQ answers repeat the #faq section, change them together. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Lastout",
+   "url": "https://lastout.dev/",
+   "description": "Lastout is a macOS menu bar app and CLI that copies your last terminal command's output, cleaned up and with recognized secrets redacted, for ChatGPT or Claude.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "macOS 14 or later",
+   "image": "https://lastout.dev/og.jpg",
+   "downloadUrl": "https://github.com/Xiang-Suc/lastout-releases/releases/latest",
+   "offers": {
+    "@type": "Offer",
+    "price": "29",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "name": "Lastout",
+   "url": "https://lastout.dev/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Lastout?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Lastout is a macOS menu bar app and command line (lo) that records each command's output in your terminals. Press ⌃⌥⌘C in any app, or type lo, and the last command's output is on your clipboard: cleaned up, condensed for an AI, with recognized secrets redacted."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which terminals and shells does it work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty and the terminals of VS Code, Cursor and Zed, also inside tmux and screen; with zsh, bash, fish or nushell. Not recorded: Warp, JetBrains IDE terminals and Emacs terminals."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why not just select the text and copy it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A selection takes progress bars, colour leftovers and every one of 3,000 lines, and only from the terminal in front of you. Lastout copies what the terminal showed, cut to the head, the errors and the tail, from any app, even while the command is still running, over lssh and from full-screen programs like less."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Claude Code, Codex and Cursor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. lo mcp is a built-in MCP server: an agent can wait for a command running in another terminal, search past output and read just the errors. It is read-only, and recognized secrets are redacted on every read."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my terminal output uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Recordings live in a private folder on your Mac. The app connects only to check for updates and, about every 15 minutes, to verify your trial or license; neither sends anything you recorded. Output leaves your Mac when you paste it somewhere or connect an agent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "$29 once, no subscription: one person, up to 2 Macs, every update for a year. Try it free for 14 days without a card; there is also a 14-day money-back guarantee. It needs macOS 14 or later."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -84,8 +165,8 @@
   /* The demo's long lines clip, as in a terminal, instead of widening the page on phones. */
   .hero > * { min-width: 0; }
   .kicker { font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint); margin-bottom: 22px; }
-  h1 { font: 400 clamp(52px, 7.4vw, 96px)/0.96 var(--serif); letter-spacing: -0.02em; }
-  h1 em { color: var(--mint); }
+  h1, .h1 { font: 400 clamp(52px, 7.4vw, 96px)/0.96 var(--serif); letter-spacing: -0.02em; }
+  h1 em, .h1 em { color: var(--mint); }
   .lede { margin-top: 26px; max-width: 34ch; font-size: 19px; color: #cfcabe; }
   .cta { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   .btn {
@@ -202,6 +283,12 @@
   #privacy .fine { margin-top: 28px; color: var(--muted); font-size: 15px; }
   #privacy .fine a { color: var(--paper); }
 
+  /* questions: two columns of short answers */
+  .faq { margin-top: 52px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 56px; }
+  .faq h3 { font: 600 18px var(--sans); letter-spacing: -0.01em; }
+  .faq p { margin-top: 10px; color: var(--muted); font-size: 16px; }
+  .faq p code { font: 500 0.88em var(--mono); color: var(--paper); background: var(--ink-3); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+
   /* pricing: one card, centred under a centred heading */
   #pricing .label, #pricing h2 { text-align: center; margin-left: auto; margin-right: auto; }
   #pricing h2 { max-width: none; }
@@ -229,9 +316,9 @@
 
   /* Chinese: CJK glyphs fill the em box, so headings are set smaller, with more leading and no
      negative tracking, and each phrase of a heading stays on one line instead of breaking mid-word. */
-  :lang(zh) h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.2; letter-spacing: 0; }
+  :lang(zh) h1, :lang(zh) .h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.2; letter-spacing: 0; }
   :lang(zh) h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.25; letter-spacing: 0; max-width: none; }
-  :lang(zh) h1 > *, :lang(zh) h2 > * { display: inline-block; }
+  :lang(zh) h1 > *, :lang(zh) .h1 > *, :lang(zh) h2 > * { display: inline-block; }
   :lang(zh) .lede, :lang(zh) .split p.big { max-width: 24em; }
   :lang(zh) .kicker, :lang(zh) .label { letter-spacing: 0.04em; }
 
@@ -251,6 +338,7 @@
     .grid3 { grid-template-columns: 1fr; }
     .grid4 { grid-template-columns: repeat(2, 1fr); }
     .privacy { grid-template-columns: 1fr 1fr; }
+    .faq { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     .wrap { padding: 0 18px; }
@@ -343,7 +431,7 @@ error TS2322: Type 'string' is not assignable
   <header class="hero" lang="zh-CN" data-doc="zh" hidden>
     <div>
       <div class="kicker rise">适用于 macOS · Ghostty · iTerm2 · Terminal · kitty · WezTerm · Alacritty · VS Code · Cursor · Zed（终端面板）· tmux</div>
-      <h1 class="rise d1"><span>上一条命令的输出，</span><em>按一下就能贴。</em></h1>
+      <div class="h1 rise d1" role="heading" aria-level="1"><span>上一条命令的输出，</span><em>按一下就能贴。</em></div>
       <p class="lede rise d2">在任何 App 里按一下快捷键，上一条命令的输出就进了剪贴板：进度条去掉，错误留下，识别出的密钥先遮盖，直接贴给 ChatGPT、Claude 或同事。命令还没跑完也能复制。</p>
       <div class="cta rise d3">
         <a class="btn primary" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">下载 macOS 版</a>
@@ -609,6 +697,69 @@ error TS2322: Type 'string' is not assignable
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap" data-doc="en">
+    <div class="label">Questions</div>
+    <h2>Asked before <em>you buy.</em></h2>
+    <div class="faq">
+      <div class="qa">
+        <h3>What is Lastout?</h3>
+        <p>Lastout is a macOS menu bar app and command line (<code>lo</code>) that records each command's output in your terminals. Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd> in any app, or type <code>lo</code>, and the last command's output is on your clipboard: cleaned up, condensed for an AI, with recognized secrets redacted.</p>
+      </div>
+      <div class="qa">
+        <h3>Which terminals and shells does it work with?</h3>
+        <p>Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty and the terminals of VS Code, Cursor and Zed, also inside tmux and screen; with zsh, bash, fish or nushell. Not recorded: Warp, JetBrains IDE terminals and Emacs terminals.</p>
+      </div>
+      <div class="qa">
+        <h3>Why not just select the text and copy it?</h3>
+        <p>A selection takes progress bars, colour leftovers and every one of 3,000 lines, and only from the terminal in front of you. Lastout copies what the terminal showed, cut to the head, the errors and the tail, from any app, even while the command is still running, over <code>lssh</code> and from full-screen programs like <code>less</code>.</p>
+      </div>
+      <div class="qa">
+        <h3>Does it work with Claude Code, Codex and Cursor?</h3>
+        <p>Yes. <code>lo mcp</code> is a built-in MCP server: an agent can wait for a command running in another terminal, search past output and read just the errors. It is read-only, and recognized secrets are redacted on every read.</p>
+      </div>
+      <div class="qa">
+        <h3>Is my terminal output uploaded?</h3>
+        <p>No. Recordings live in a private folder on your Mac. The app connects only to check for updates and, about every 15 minutes, to verify your trial or license; neither sends anything you recorded. Output leaves your Mac when you paste it somewhere or connect an agent.</p>
+      </div>
+      <div class="qa">
+        <h3>How much does it cost?</h3>
+        <p>$29 once, no subscription: one person, up to 2 Macs, every update for a year. Try it free for 14 days without a card; there is also a 14-day money-back guarantee. It needs macOS 14 or later.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" lang="zh-CN" data-doc="zh" hidden>
+    <div class="label">常见问题</div>
+    <h2><span>买之前，</span><em>先问清楚。</em></h2>
+    <div class="faq">
+      <div class="qa">
+        <h3>什么是 Lastout？</h3>
+        <p>Lastout 是一个 macOS 菜单栏 App，带命令行工具 <code>lo</code>，会记录终端里每条命令的输出。在任何 App 里按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd>，或者在终端输入 <code>lo</code>，上一条命令的输出就进了剪贴板：整理干净、为 AI 压缩过、识别出的密钥已遮盖。</p>
+      </div>
+      <div class="qa">
+        <h3>支持哪些终端和 shell？</h3>
+        <p>Ghostty、iTerm2、Terminal、kitty、WezTerm、Alacritty，以及 VS Code、Cursor、Zed 的内置终端，在 tmux 和 screen 里也行；shell 支持 zsh、bash、fish 和 nushell。不录制：Warp、JetBrains IDE 和 Emacs 的内置终端。</p>
+      </div>
+      <div class="qa">
+        <h3>为什么不直接选中文字复制？</h3>
+        <p>手动选中会把进度条、颜色残留和全部 3,000 行一起带走，而且只能在眼前那个终端里选。Lastout 复制终端实际显示的内容，只留开头、报错和结尾；在任何 App 里都能按，命令还没跑完也能复制，<code>lssh</code> 连的远程主机和 <code>less</code> 这类全屏程序也行。</p>
+      </div>
+      <div class="qa">
+        <h3>能接 Claude Code、Codex 和 Cursor 吗？</h3>
+        <p>可以。<code>lo mcp</code> 是内置的 MCP 服务器：Agent 可以等另一个终端里正在跑的命令结束、搜索过去的输出、只读其中的错误。它是只读的，每次读取都会遮盖识别出的密钥。</p>
+      </div>
+      <div class="qa">
+        <h3>终端输出会被上传吗？</h3>
+        <p>不上传。记录存在你 Mac 上的一个私有文件夹里。App 只为两件事联网：检查更新，以及大约每 15 分钟校验一次试用或授权，两者都不带你记录的任何内容。你把输出粘贴出去或接上 Agent 时，它才离开你的 Mac。</p>
+      </div>
+      <div class="qa">
+        <h3>多少钱？</h3>
+        <p>$29 一次付清，没有订阅：一人使用，最多 2 台 Mac，一年内的所有更新。先免费试用 14 天，不用绑卡；购买后 14 天内可以无理由退款。需要 macOS 14 或更高版本。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap" data-doc="en">
     <div class="label">Pricing</div>
@@ -692,7 +843,7 @@ error TS2322: Type 'string' is not assignable
 (function () {
   "use strict";
   var LANG_KEY = "lastoutLang";
-  var TITLES = { en: "Lastout — paste your terminal into any AI", zh: "Lastout — 把终端输出直接贴给 AI" };
+  var TITLES = { en: "Lastout: copy terminal output for ChatGPT & Claude on macOS", zh: "Lastout：在 Mac 上把终端输出一键复制给 ChatGPT 和 Claude" };
 
   function savedLang() {
     try { return window.localStorage.getItem(LANG_KEY); } catch (e) { return null; }

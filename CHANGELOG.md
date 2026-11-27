@@ -7,6 +7,9 @@ of it is tested, is in [docs/compatibility.md](docs/compatibility.md).
 
 ### On lastout.dev and in the license server
 
+- The home page answers six common questions (what Lastout is, which terminals, why not
+  select the text, coding agents, uploads, price), says what it is in its title and
+  description, and describes itself to search engines with structured data.
 - lastout.dev also counts visits itself, for the maker's own dashboard:
   a page opened, Download or Buy pressed, the film played. The license
   server keeps daily totals only; to count each visitor once a day it
