@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy the last command's output on macOS — Lastout</title>
+<meta name="description" content="Copy a finished command’s output on a Mac without rerunning it. Find the right terminal shortcut, clean up a log, and review it before sharing it with an AI.">
+<link rel="canonical" href="https://lastout.dev/copy-last-command-output-mac.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lastout">
+<meta property="og:url" content="https://lastout.dev/copy-last-command-output-mac.html">
+<meta property="og:title" content="Copy the last command's output on macOS — Lastout">
+<meta property="og:description" content="Copy a finished command’s output on a Mac without rerunning it. Find the right terminal shortcut, clean up a log, and review it before sharing it with an AI.">
+<meta property="og:image" content="https://lastout.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<!-- A guide page: hand-written, English only. Each terminal row links its source. See the source date below the table. Re-read the linked page before changing a row, and move the date. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Copy the last command's output on macOS",
+ "description": "Copy a finished command’s output on a Mac without rerunning it. Find the right terminal shortcut, clean up a log, and review it before sharing it with an AI.",
+ "url": "https://lastout.dev/copy-last-command-output-mac.html",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-25",
+ "image": "https://lastout.dev/og.jpg",
+ "publisher": { "@type": "Organization", "name": "Rocha Tech LLC", "url": "https://lastout.dev/" }
+}
+</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded as print and switched on when it arrives: a stylesheet link would hold the whole page blank (up to 75 s) where Google is unreachable. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="page.css">
+<style>
+  article pre { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #0a0b0f; overflow-x: auto; font: 500 14px/1.55 var(--mono); color: var(--paper); }
+  article pre code { background: none; padding: 0; white-space: pre; font: inherit; }
+  article .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  article .cta a.btn { color: var(--mint-ink); }
+  article .cta a.btn.ghost { color: var(--paper); }
+  article .src { color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Lastout</a>
+    <div class="links">
+      <a href="claude-code-terminal-output.html">Agents and your terminals</a>
+      <a href="copy-last-command-output-mac.html" aria-current="page">Copy the last output</a>
+      <a href="lastout-vs-atuin.html">Lastout and Atuin</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="known-issues.html">Known issues</a>
+    </div>
+  </nav>
+
+  <main class="narrow">
+    <div class="label">Guide</div>
+    <h1>Copy the last command's output <em>on macOS.</em></h1>
+    <p class="meta">Last updated: 2026-12-25</p>
+
+    <article lang="en">
+<p>To copy a command’s output without running it again, select it from your terminal’s scrollback or use a recording you already have. Installing a recorder now can’t recover output that’s gone.</p>
+
+<h2 id="finished">The build just failed. What can I copy?</h2>
+<ul>
+<li><strong>Lastout was recording.</strong> In the same supported shell, type <code>lo</code> right after the failed build. It copies a Markdown summary of the last command’s output. Lastout masks recognized secrets locally. Review the result before sharing it.</li>
+<li><strong>The log is still visible.</strong> Use the <a href="#builtin">shortcut for your terminal</a> below. To see what a shorter paste looks like, open the <a href="clean.html">browser log cleaner</a> and choose <em>Try an example</em>. You can try it without sharing any of your logs.</li>
+<li><strong>The output has scrolled away.</strong> Check for a build log or a saved job transcript. Shell history alone gives you the command. Repeating it could change files or repeat a deployment.</li>
+</ul>
+<p>Before sending a log to ChatGPT or Claude, read it in a local editor. Keep the failing command, the first relevant error and a little context. Remove private paths, account details and credentials, including anything a filter missed.</p>
+
+<h2 id="builtin">The built-in way, terminal by terminal</h2>
+<div class="table"><table>
+<thead><tr><th>Terminal</th><th>How</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Terminal (Apple)</td><td><em>Select Between Marks</em>, <kbd>⇧⌘A</kbd>, then <kbd>⌘C</kbd>. <kbd>⌘↑</kbd> jumps to the previous mark. <span class="src">(<a href="https://support.apple.com/en-ca/guide/terminal/trmlshtcts">Apple</a>)</span></td><td>Marks on your prompt lines</td></tr>
+<tr><td>iTerm2</td><td><em>Edit → Select Output of Last Command</em>, then <kbd>⌘C</kbd>. <span class="src">(<a href="https://iterm2.com/documentation-menu-items.html">iTerm2</a>)</span></td><td>Shell Integration installed</td></tr>
+<tr><td>kitty</td><td>The <code>show_last_command_output</code> action opens it in a pager. <span class="src">(<a href="https://sw.kovidgoyal.net/kitty/shell-integration/">kitty</a>)</span></td><td>Shell integration</td></tr>
+<tr><td>VS Code and Cursor</td><td>Click the mark beside the command, then <em>Copy Output</em>. <span class="src">(<a href="https://code.visualstudio.com/docs/terminal/shell-integration">VS Code</a>)</span></td><td>Shell integration, which activates by itself for bash, fish, pwsh and zsh</td></tr>
+<tr><td>Warp</td><td>Right-click the block, or use its three-dot button, and copy the command, the output or both. <span class="src">(<a href="https://docs.warp.dev/terminal/blocks/block-actions.md">Warp</a>)</span></td><td>Nothing extra</td></tr>
+<tr><td>Ghostty</td><td>No action copies one command's output. <code>jump_to_prompt</code> moves between prompts, and <code>write_screen_file</code> or <code>write_scrollback_file</code> write the whole screen or scrollback to a file. <span class="src">(<a href="https://ghostty.org/docs/config/keybind/reference">Ghostty</a>)</span></td><td>Shell integration for <code>jump_to_prompt</code></td></tr>
+</tbody></table></div>
+<p class="src">Read from each tool's documentation on 2026-12-20. Terminals change; the links go to the pages we read.</p>
+
+<h2 id="shell">The shell way</h2>
+<p>If you know before you run it, pipe the output to the clipboard and keep seeing it:</p>
+<pre><code>npm run build 2&gt;&amp;1 | tee /dev/tty | pbcopy</code></pre>
+<p>This copies every line, colour codes included when the program still prints them, and it only helps for commands you thought to wrap.</p>
+
+<h2 id="paste">What goes wrong when the paste is for an AI</h2>
+<ul>
+<li><strong>Length.</strong> A 3,000-line build log is mostly lines the model doesn't need. You end up deleting by hand.</li>
+<li><strong>The wrong window.</strong> Each built-in way works inside its own terminal. You are usually in the browser or the editor when you want the output.</li>
+<li><strong>A command that hasn't ended.</strong> A dev server never produces a "last command's output" to select.</li>
+<li><strong>Secrets.</strong> A token printed in the log goes to the clipboard with everything else.</li>
+</ul>
+
+<h2 id="lastout">One shortcut across supported terminals</h2>
+<p>Lastout is a macOS menu bar app and command line that records command output in supported terminal sessions after setup. Press <kbd>⌃⌥⌘C</kbd> in any app, or type <code>lo</code>, and the last command's output is on your clipboard as Markdown.</p>
+<ul>
+<li><strong>Cut for a model.</strong> A long log becomes the head, the lines around each error and the tail, with a note of what was left out.</li>
+<li><strong>From any app.</strong> You don't go back to the terminal first.</li>
+<li><strong>Still running is fine.</strong> <kbd>⌃⌥⌘C</kbd> or <code>lo --running</code> copies a dev server's output so far.</li>
+<li><strong>Recognized secrets masked</strong> before anything is copied. The rules know known formats, not every secret.</li>
+<li><strong>Full-screen programs.</strong> For <code>man</code>, <code>less</code>, <code>htop</code> or <code>vim</code> it copies the last screen they showed.</li>
+</ul>
+<p>It works with Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty and the terminals of VS Code, Cursor and Zed, also inside tmux and screen, with zsh, bash, fish or nushell. It does not record Warp, JetBrains IDE terminals or Emacs terminals. It needs macOS 14 or later.</p>
+<p>If the reader is a coding agent and not you, skip the clipboard: <a href="claude-code-terminal-output.html">let the agent read your terminals itself</a>.</p>
+
+<div class="cta">
+  <a class="btn primary" href="index.html?ref=guide-copy">Download Lastout for macOS</a>
+  <a class="btn ghost" href="claude-code-terminal-output.html">Use it with Claude Code</a>
+</div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Lastout · Rocha Tech LLC</span>
+    <span class="links">
+      <a href="terms.html">Terms of Sale</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="eula.html">EULA</a>
+      <a href="known-issues.html">Known issues</a>
+      <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>
+    </span>
+  </footer>
+</div>
+<script defer src="analytics.js"></script>
+</body>
+</html>

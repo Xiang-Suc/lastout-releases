@@ -232,7 +232,7 @@ web content, and keep your agent's permission prompts on.
 
 When the trial or the license has ended, `lo search`, `lo save` and
 `lssh` say why and exit with status 4; `lo mcp` keeps running and lists
-its tools, but every tool call answers with the reason.
+its tools, but every tool call answers with the reason. In the app, the free version keeps the shortcut copying your last finished command, and finish and fail notifications; copying a command that's still running, older commands from the picker, Full and Errors-only, and alerts on a running command's errors need Pro.
 
 ## When something is off
 

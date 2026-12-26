@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let Claude Code read your other terminals — Lastout</title>
+<meta name="description" content="How to let Claude Code, Codex or Cursor read a dev server or build running in another terminal on macOS, with a read-only MCP server.">
+<link rel="canonical" href="https://lastout.dev/claude-code-terminal-output.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lastout">
+<meta property="og:url" content="https://lastout.dev/claude-code-terminal-output.html">
+<meta property="og:title" content="Let Claude Code read your other terminals — Lastout">
+<meta property="og:description" content="How to let Claude Code, Codex or Cursor read a dev server or build running in another terminal on macOS, with a read-only MCP server.">
+<meta property="og:image" content="https://lastout.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<!-- A guide page: hand-written, English only. Every statement about another tool comes from that tool's own documentation, linked beside it, read on the date under the title. Re-read the linked page before changing a row, and move the date. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Let Claude Code read your other terminals",
+ "description": "How to let Claude Code, Codex or Cursor read a dev server or build running in another terminal on macOS, with a read-only MCP server.",
+ "url": "https://lastout.dev/claude-code-terminal-output.html",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "image": "https://lastout.dev/og.jpg",
+ "publisher": { "@type": "Organization", "name": "Rocha Tech LLC", "url": "https://lastout.dev/" }
+}
+</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded as print and switched on when it arrives: a stylesheet link would hold the whole page blank (up to 75 s) where Google is unreachable. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="page.css">
+<style>
+  article pre { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #0a0b0f; overflow-x: auto; font: 500 14px/1.55 var(--mono); color: var(--paper); }
+  article pre code { background: none; padding: 0; white-space: pre; font: inherit; }
+  article .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  article .cta a.btn { color: var(--mint-ink); }
+  article .cta a.btn.ghost { color: var(--paper); }
+  article .src { color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Lastout</a>
+    <div class="links">
+      <a href="claude-code-terminal-output.html" aria-current="page">Agents and your terminals</a>
+      <a href="copy-last-command-output-mac.html">Copy the last output</a>
+      <a href="lastout-vs-atuin.html">Lastout and Atuin</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="known-issues.html">Known issues</a>
+    </div>
+  </nav>
+
+  <main class="narrow">
+    <div class="label">Guide</div>
+    <h1>Let your agent read <em>your other terminals.</em></h1>
+    <p class="meta">Last updated: 2026-12-20</p>
+
+    <article lang="en">
+<p>Claude Code, Codex and Cursor can read the output of commands they run themselves. They cannot see the dev server in your other tab, the build you started ten minutes ago, or the test run in another window. To give them that, connect a read-only MCP server that serves what your terminals printed. On macOS, Lastout records each command's output and serves it with <code>lo mcp</code>.</p>
+
+<h2 id="when">When this matters</h2>
+<ul>
+<li><strong>A dev server that is still running.</strong> It starts printing errors after a change. Stopping it to rerun it inside the agent loses the state you were debugging.</li>
+<li><strong>A long build or test run you started yourself.</strong> You want the agent to wait for it, then fix what failed.</li>
+<li><strong>Something that already scrolled away.</strong> The command from earlier whose output held the one line that explains today's failure.</li>
+</ul>
+
+<h2 id="setup">Set it up</h2>
+<ol>
+<li><strong>Install Lastout</strong> from <a href="index.html?ref=guide-agents">lastout.dev</a>, click <em>Set Up</em>, then open a new terminal tab. Tabs that were already open are not recorded.</li>
+<li><strong>Register the MCP server with your agent.</strong> <code>lo mcp --print-config</code> prints the snippet with the absolute path of your <code>lo</code> filled in, because apps like Cursor and Claude Desktop start with a short <code>PATH</code>.</li>
+<li><strong>Ask in plain words.</strong> The agent picks the tool.</li>
+</ol>
+
+<div class="table"><table>
+<thead><tr><th>Client</th><th>Command</th><th>Where the output goes</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td><code>lo mcp --print-config claude-code</code></td><td>Run it: it is a <code>claude mcp add</code> command</td></tr>
+<tr><td>Codex</td><td><code>lo mcp --print-config codex</code></td><td><code>~/.codex/config.toml</code></td></tr>
+<tr><td>Cursor</td><td><code>lo mcp --print-config cursor</code></td><td><code>~/.cursor/mcp.json</code></td></tr>
+<tr><td>Claude Desktop</td><td><code>lo mcp --print-config claude-desktop</code></td><td><code>claude_desktop_config.json</code> in <code>~/Library/Application Support/Claude/</code></td></tr>
+<tr><td>VS Code</td><td><code>lo mcp --print-config vscode</code></td><td><code>.vscode/mcp.json</code> in a project</td></tr>
+<tr><td>Gemini CLI</td><td><code>lo mcp --print-config gemini</code></td><td><code>~/.gemini/settings.json</code></td></tr>
+</tbody></table></div>
+<p>If the file already lists other servers, merge the <code>lastout</code> entry into them.</p>
+
+<h2 id="tools">What the agent can call</h2>
+<div class="table"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>list_sessions</code></td><td>Which terminals exist, their directory, status and last command</td></tr>
+<tr><td><code>list_commands</code></td><td>Recent commands with their ids</td></tr>
+<tr><td><code>get_command_output</code></td><td>One finished command's output as Markdown</td></tr>
+<tr><td><code>get_running_output</code></td><td>The output so far of a command that is still running, such as a dev server or a watcher</td></tr>
+<tr><td><code>wait_for_command</code></td><td>Blocks until a command finishes: the first of those running now, or one started after the call</td></tr>
+<tr><td><code>search_outputs</code></td><td>Finds a command by its command line, or by its output among the last 200</td></tr>
+</tbody></table></div>
+<p>Every tool reads. None of them runs a command, types into a terminal or changes a file.</p>
+
+<h2 id="prompts">Things to say</h2>
+<ul>
+<li>"I'm running the build in my other terminal. Wait for it and fix whatever fails."</li>
+<li>"My dev server just started printing errors. Read what it has printed so far and fix the cause."</li>
+<li>"Find the command from earlier whose output mentioned ECONNREFUSED and tell me what it was."</li>
+</ul>
+<p>If another terminal already has something running, <code>wait_for_command</code> still returns the command you start next. Name the terminal when it matters.</p>
+
+<h2 id="what">What reaches the agent</h2>
+<ul>
+<li><strong>A short version of a long log.</strong> By default the agent gets the head, the lines around each error and the tail, with a note of how many lines were left out. It can ask for the full output or for the errors only.</li>
+<li><strong>What the terminal showed.</strong> Progress bars collapse to their final frame and colour codes are gone.</li>
+<li><strong>Recognized secrets masked.</strong> Recognized secrets are redacted on every read through MCP. The rules know known formats, not every secret, and MCP has no way to turn them off.</li>
+</ul>
+<p>One limit to know: an agent that also has a shell runs as you. It could run <code>lo --no-redact</code> or read the recordings on disk, like any file you own.</p>
+
+<h2 id="cli">Without MCP</h2>
+<p>An agent with a shell can call <code>lo</code> directly. Add this to <code>CLAUDE.md</code> or <code>AGENTS.md</code>:</p>
+<pre><code>## Terminal output (Lastout)
+
+The user's terminals are recorded by Lastout. To see what they ran:
+
+- `lo sessions`: terminals, directories, last command and status
+- `lo --global --print`: the most recent finished command's output
+- `lo --running --print`: the output so far of a command still running in another terminal
+- `lo wait --timeout 600`: block until a command finishes, then print it</code></pre>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>macOS 14 or later.</li>
+<li>Recorded: Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty and the terminals of VS Code, Cursor and Zed, also inside tmux and screen; with zsh, bash, fish or nushell.</li>
+<li>Not recorded: Warp, JetBrains IDE terminals and Emacs terminals.</li>
+<li>Recordings aren't uploaded. Output leaves your Mac when you paste it somewhere or connect an agent, and the agent sends what it reads to its model.</li>
+<li>The MCP server needs an active trial or a license. Current problems are on the <a href="known-issues.html">known issues</a> page.</li>
+</ul>
+
+<div class="cta">
+  <a class="btn primary" href="index.html?ref=guide-agents">Download Lastout for macOS</a>
+  <a class="btn ghost" href="lastout-vs-atuin.html">Compare with Atuin</a>
+</div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Lastout · Rocha Tech LLC</span>
+    <span class="links">
+      <a href="terms.html">Terms of Sale</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="eula.html">EULA</a>
+      <a href="known-issues.html">Known issues</a>
+      <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>
+    </span>
+  </footer>
+</div>
+<script defer src="analytics.js"></script>
+</body>
+</html>

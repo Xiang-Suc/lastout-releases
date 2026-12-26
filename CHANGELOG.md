@@ -5,11 +5,114 @@ of it is tested, is in [docs/compatibility.md](docs/compatibility.md).
 
 ## Unreleased
 
+- The Mac guide explains what you can retrieve after a command finishes
+  and links to a browser example for cleaning logs before sharing.
+
+## 0.4.4 - 2026-12-28
+
+### In the app
+
+- A free version: when the 14-day trial ends (or after a refund) the
+  app no longer stops copying. ⌃⌥⌘C keeps copying the last finished
+  command, condensed, and notifications when a long command finishes or
+  fails keep coming, with no license and offline too. Lastout Pro ($29
+  once) adds copying a command that's still running, alerts when one
+  prints an error, older commands from the picker and several at once,
+  and Full and Errors-only output, besides `lo mcp`, `lo search`,
+  `lo save` and `lssh`. After a refund, the menu says "License refunded".
+- A notification when a long command that is still running prints an
+  error while you're in another app: a dev server that crashed, a build
+  that hit an error and keeps going. It shows the last error line and
+  has the same Copy buttons. Once per command, only for commands running
+  longer than the notification setting, and never for errors that were
+  already on screen while a terminal was in front. Settings →
+  Notifications → "Also when a running command prints an error" turns
+  it off.
+- The terminals panel (⌃⌥⌘L) has the Settings look, light and dark:
+  ink and paper instead of grey, a mint selection. Above the output it
+  says what a copy holds in the current mode (`3,248 → 190 lines`,
+  `1 redacted`) and has a Copy button that copies the marked commands
+  when there are some. Smart, Full and Errors only are a switch you can
+  click as well as cycle with ⇥. In the output, lines that look like
+  errors are tinted, redacted secrets show as a chip, and the lines
+  Smart leaves out show as one quiet rule.
+- The island, the floating bubble and the side dock show the same when
+  they open: over the last lines of the selected command's output, what
+  a copy holds and a Copy button; error lines tinted and redacted
+  secrets as chips; Smart, Full and Errors only as a switch; and ⌘↵ in
+  the key hints. Before, they showed six plain lines and a "Smart" pill.
+- If Lastout can't reach the license server on first launch, the app
+  allows Pro copies for up to 24 hours while it retries. After that,
+  you can still use Smart mode to copy your last finished command
+  offline. The 14-day trial starts when the server responds.
+  `lo search`, `lo save`, `lo mcp` and `lssh` require a verified trial
+  or license from the start.
+- macOS asks whether Lastout may send notifications the first time a
+  long command finishes in the background, where the answer has a
+  reason, not at the first launch before anything was set up.
+- The setup window's last step asks where Lastout sits: beside the notch,
+  as a floating bubble, as a tab on the edge of the screen, or in the
+  menu bar only. A Mac without a notch starts with the bubble as before;
+  the choice is now one click away instead of in Settings → Appearance.
+- Settings no longer says "Recording, all checks pass" before anything
+  was recorded: after setup it says to open a new terminal tab and run a
+  command, and the light stays dim until one is recorded. One terminal
+  is "Recording 1 terminal" (it was "1 terminals"), and "1 terminal
+  recorded", "1 command today", and an empty store is "0 KB", not
+  "Zero KB".
+- Updates install with one click, from wherever Lastout is shown. The
+  daily check downloads a new version in the background and verifies its
+  signature; the island's right wing (or the side dock's tab, or the menu
+  bar icon) then carries a small glyph, and it is announced once: a
+  toast beside the island or the dock ("Lastout x.y.z is ready to install
+  · hover to update", or "click to update" where hovering doesn't open
+  it), or, with only the menu bar icon, a notification. Hovering the side
+  dock's tab shows the update under the latest commands. Expanded, the
+  island and the dock show a strip with "What's new" and an "Update &
+  Relaunch" button; while it downloads, the strip fills a thin bar
+  instead. The menu item reads "Update to x.y.z and Relaunch", and so
+  does About's button in Settings. The click quits and
+  relaunches the app in a few seconds, and the relaunched app says
+  "Updated to Lastout x.y.z". No Sparkle window opens any more, for the
+  daily find or for "Check for Updates…" (which now downloads straight
+  away, and says "Lastout x.y.z is up to date" when there is nothing).
+  While a command is being recorded the button waits, saying so, since a
+  relaunch would cut the recording short. "×" on the strip hides it for
+  that version: a small button in the header takes its place, and the
+  glyph stays until the update is in. An update found
+  but not downloaded (a major upgrade) shows a "Download" button first;
+  a failed download or install shows why and offers to try again. As
+  before, quitting the app installs a downloaded update by itself.
+- "Send Feedback…" in the menu, and a Feedback panel in Settings →
+  About, open a draft to support@lastout.dev in your mail app (About
+  also has "Copy Address", for mail in a browser). Every email is read
+  and answered by the person who makes Lastout. The app sends nothing
+  itself: the draft holds one line with the Lastout and macOS versions,
+  yours to delete, and nothing about your commands or their output.
+
 ### On lastout.dev and in the license server
 
+- A free tool, [lastout.dev/clean.html](https://lastout.dev/clean.html):
+  paste a build log or any command's output and get short Markdown
+  with recognized secrets masked, repeats collapsed and a long log cut
+  to its head, its errors and its tail. It is the app's own cleaning
+  code, compiled to WebAssembly and run in your browser: what you paste
+  is not uploaded, the page loads no visit counter, and it works with
+  the network off once it has loaded. English and 中文.
+- Three guides, linked from the home page's footer (English):
+  [letting Claude Code read your other terminals](https://lastout.dev/claude-code-terminal-output.html),
+  [copying the last command's output on a Mac](https://lastout.dev/copy-last-command-output-mac.html)
+  in each terminal, and [Lastout next to Atuin](https://lastout.dev/lastout-vs-atuin.html).
 - The home page answers six common questions (what Lastout is, which terminals, why not
   select the text, coding agents, uploads, price), says what it is in its title and
-  description, and describes itself to search engines with structured data.
+  description, and describes itself to search engines with structured data. Live
+  since 2026-11-26, published from the site as it was then.
+- lastout.dev shows the app itself: a screenshot of the terminals panel
+  and one of each of the four layouts in "On your Mac", where there were
+  only descriptions.
+- The known-issues page no longer says that nothing in the app tells
+  you Warp, JetBrains IDE terminals and Emacs terminals aren't recorded:
+  since 0.4.3 the copy shortcut and the setup window do.
 - lastout.dev also counts visits itself, for the maker's own dashboard:
   a page opened, Download or Buy pressed, the film played. The license
   server keeps daily totals only; to count each visitor once a day it
@@ -18,6 +121,28 @@ of it is tested, is in [docs/compatibility.md](docs/compatibility.md).
   before aren't counted (Global Privacy Control, Do Not Track, Paddle
   payment links, the order and key pages). The privacy policy says what
   is sent. The app itself still has no analytics.
+- The privacy policy's update paragraph describes how updates install
+  from the next app version on (above): downloaded in the background,
+  installed when you click or quit. It goes live with that version.
+
+### In the app and `lo`
+
+- With Atuin output capture enabled, new zsh, bash and fish terminals
+  now record commands when `atuin init` comes after Lastout’s hooks.
+  Either order works. Open a new tab after updating. Nushell already
+  worked in both orders.
+- `lo --json` gives each command `error_lines` (lines that look like
+  errors, counted before any are left out) and `last_error` (the last
+  one, trimmed and cut at 200 characters).
+- bash with a current starship loaded after the hook no longer records
+  `starship_precmd_pre` as a command after an empty line.
+- Redaction now also masks Paddle API keys and webhook secrets
+  (`pdl_live_apikey_…`, `pdl_ntfset_…`), Telegram bot tokens (also in
+  an `api.telegram.org/bot…` address), Grafana (`glsa_`, `glc_`),
+  Vault (`hvs.`) and Heroku (`HRKU-`) tokens. Grafana and Heroku tokens
+  are masked even when they contain no digits. A GitHub, GitLab or AWS
+  token glued to the text before it (`1ghp_…`, `SECRET_AKIA…`) is
+  masked too: it used to stay because no word boundary came before it.
 
 ## 0.4.3 - 2026-11-15
 

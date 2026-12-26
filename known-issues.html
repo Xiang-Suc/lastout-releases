@@ -42,8 +42,8 @@
     <h1 data-ui="en">Known <em>issues.</em></h1>
     <h1 lang="zh-CN" data-ui="zh" hidden>已知<em>问题。</em></h1>
     <!-- Hand-written. Remove an item when its fix ships; move the date. The facts come from our own tests, not from guesses: only add what was reproduced. -->
-    <p class="meta" data-ui="en">Last updated: 2026-11-18 · Lastout 0.4.3</p>
-    <p class="meta" lang="zh-CN" data-ui="zh" hidden>最后更新：2026-11-18 · Lastout 0.4.3</p>
+    <p class="meta" data-ui="en">Last updated: 2026-11-22 · Lastout 0.4.3</p>
+    <p class="meta" lang="zh-CN" data-ui="zh" hidden>最后更新：2026-11-22 · Lastout 0.4.3</p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">English</button>
       <button type="button" data-lang="zh" aria-pressed="false">中文</button>
@@ -61,7 +61,7 @@
 <p><code>#{pane_current_command}</code> and the default window name show <code>lastout-shell</code>, and plugins that read <code>ps -t #{pane_tty}</code> (vim-tmux-navigator) can't see your programs. <strong>Meanwhile:</strong> name windows yourself (<code>tmux rename-window</code>). There is no workaround for the plugins yet. <code>#{pane_current_path}</code> follows your <code>cd</code> since 0.4.3.</p>
 
 <h3>Warp, JetBrains IDE terminals and Emacs terminals aren't recorded</h3>
-<p>Nothing in the app says so yet: it keeps waiting for a first command. <strong>Meanwhile:</strong> use one of the recorded terminals: Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty, and the terminals of VS Code, Cursor and Zed.</p>
+<p>Since 0.4.3 the app says so: with one of them in front, the copy shortcut answers that Lastout doesn't record it, and the setup window names the ones that are running while it waits for a first command. <strong>Meanwhile:</strong> use one of the recorded terminals: Ghostty, iTerm2, Terminal, kitty, WezTerm, Alacritty, and the terminals of VS Code, Cursor and Zed.</p>
 
 <h3>A command started with <code>fish -ic</code> stops at a prompt</h3>
 <p>In a recorded terminal a command run as <code>fish -ic '…'</code> doesn't run: a prompt appears instead, and nothing says why (fish gives its config no way to tell). <code>zsh -i -c</code> and <code>bash -i -c</code>, which is how Zed runs its tasks, run as usual since 0.4.3; if they still stop at a prompt after you update, <code>lo doctor</code> reports the older setup block and <code>lo setup</code> updates it. <strong>Meanwhile:</strong> type the command at a fish prompt instead of passing it with <code>-ic</code>.</p>
@@ -116,7 +116,7 @@
 <p><code>#{pane_current_command}</code> 和默认窗口名显示 <code>lastout-shell</code>，靠 <code>ps -t #{pane_tty}</code> 判断程序的插件（vim-tmux-navigator）看不到你的程序。<strong>暂时：</strong>窗口名自己起（<code>tmux rename-window</code>）。插件这一项还没有绕过办法。<code>#{pane_current_path}</code> 从 0.4.3 起会跟着你的 <code>cd</code> 走。</p>
 
 <h3>Warp、JetBrains IDE 和 Emacs 的内置终端不录制</h3>
-<p>App 里目前没有提示，只会一直等第一条命令。<strong>暂时：</strong>用会录制的终端：Ghostty、iTerm2、Terminal、kitty、WezTerm、Alacritty，以及 VS Code、Cursor、Zed 里的终端。</p>
+<p>从 0.4.3 起 App 会提示：这些程序在最前面时，按复制快捷键会说明 Lastout 不录制它；设置窗口等第一条命令时，也会列出正在运行的这几个程序。<strong>暂时：</strong>用会录制的终端：Ghostty、iTerm2、Terminal、kitty、WezTerm、Alacritty，以及 VS Code、Cursor、Zed 里的终端。</p>
 
 <h3>以 <code>fish -ic</code> 启动的命令停在提示符</h3>
 <p>在录制中的终端里，用 <code>fish -ic '…'</code> 启动的命令不执行，只出现一个提示符，也没有报错（fish 没给配置文件区分这种情况的办法）。<code>zsh -i -c</code> 和 <code>bash -i -c</code>（Zed 的任务就是这样跑的）从 0.4.3 起照常执行；更新后还停在提示符的话，<code>lo doctor</code> 会报告旧的配置块，运行 <code>lo setup</code> 更新它。<strong>暂时：</strong>直接在 fish 的提示符下敲这条命令，不用 <code>-ic</code> 传。</p>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastout and Atuin for coding agents — Lastout</title>
+<meta name="description" content="Lastout and Atuin compared for giving Claude Code or Codex your terminal output: running commands, long logs, secrets, sync and price.">
+<link rel="canonical" href="https://lastout.dev/lastout-vs-atuin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lastout">
+<meta property="og:url" content="https://lastout.dev/lastout-vs-atuin.html">
+<meta property="og:title" content="Lastout and Atuin for coding agents — Lastout">
+<meta property="og:description" content="Lastout and Atuin compared for giving Claude Code or Codex your terminal output: running commands, long logs, secrets, sync and price.">
+<meta property="og:image" content="https://lastout.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<!-- A guide page: hand-written, English only. Every statement about another tool comes from that tool's own documentation, linked beside it, read on the date under the title. Re-read the linked page before changing a row, and move the date. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lastout and Atuin for coding agents",
+ "description": "Lastout and Atuin compared for giving Claude Code or Codex your terminal output: running commands, long logs, secrets, sync and price.",
+ "url": "https://lastout.dev/lastout-vs-atuin.html",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "image": "https://lastout.dev/og.jpg",
+ "publisher": { "@type": "Organization", "name": "Rocha Tech LLC", "url": "https://lastout.dev/" }
+}
+</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded as print and switched on when it arrives: a stylesheet link would hold the whole page blank (up to 75 s) where Google is unreachable. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="page.css">
+<style>
+  article pre { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #0a0b0f; overflow-x: auto; font: 500 14px/1.55 var(--mono); color: var(--paper); }
+  article pre code { background: none; padding: 0; white-space: pre; font: inherit; }
+  article .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  article .cta a.btn { color: var(--mint-ink); }
+  article .cta a.btn.ghost { color: var(--paper); }
+  article .src { color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Lastout</a>
+    <div class="links">
+      <a href="claude-code-terminal-output.html">Agents and your terminals</a>
+      <a href="copy-last-command-output-mac.html">Copy the last output</a>
+      <a href="lastout-vs-atuin.html" aria-current="page">Lastout and Atuin</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="known-issues.html">Known issues</a>
+    </div>
+  </nav>
+
+  <main class="narrow">
+    <div class="label">Comparison</div>
+    <h1>Lastout and Atuin, <em>for coding agents.</em></h1>
+    <p class="meta">Last updated: 2026-12-20</p>
+
+    <article lang="en">
+<p>Atuin and Lastout can both hand a coding agent what your terminal printed, through an MCP server. Atuin is an open-source shell history tool that added output capture. Lastout is a paid macOS app built around output. Atuin is the better choice for history and for anything outside macOS; Lastout does more with a command that is still running and with long logs. They can also run side by side.</p>
+<p class="src">Atuin's column comes from its documentation as read on 2026-12-20: <a href="https://docs.atuin.sh/main/guide/output-capture/">output capture</a> and <a href="https://docs.atuin.sh/main/ai/mcp/">MCP</a>. If a row is out of date, write to <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a> and we will fix it.</p>
+
+<h2 id="table">Side by side</h2>
+<div class="table"><table>
+<thead><tr><th></th><th>Atuin</th><th>Lastout</th></tr></thead>
+<tbody>
+<tr><td><strong>What it is</strong></td><td>Shell history with search and sync; output capture and an MCP server are part of it</td><td>A macOS menu bar app and the <code>lo</code> command line that record each command's output</td></tr>
+<tr><td><strong>Price and source</strong></td><td>Free, open source</td><td>Paid, closed source, with a trial</td></tr>
+<tr><td><strong>Turning capture on</strong></td><td>Off by default. <code>atuin setup --only --output-capture --daemon</code> enables it; it needs the pty-proxy and the daemon</td><td>On after <em>Set Up</em>, in new terminal tabs</td></tr>
+<tr><td><strong>A command still running</strong></td><td>Output is stored "as your terminal displayed it at the end of the command"; <code>atuin_output</code> reads a previous command</td><td><code>get_running_output</code> reads a dev server's output so far</td></tr>
+<tr><td><strong>Waiting for a command</strong></td><td>No tool documented</td><td><code>wait_for_command</code> blocks until it finishes</td></tr>
+<tr><td><strong>What the agent receives</strong></td><td>The stored text; the agent "can fetch specific line ranges"</td><td>The head, the lines around each error and the tail by default; full or errors-only on request</td></tr>
+<tr><td><strong>Full-screen programs</strong></td><td>Skipped: "Full-screen programs such as vim, less, and htop"</td><td>The last screen they showed</td></tr>
+<tr><td><strong>Secrets</strong></td><td>Recognised credentials are replaced before storage. The docs call it "best-effort" and say it "misses a credential that colour codes split apart". Commands likely to print credentials are not captured at all</td><td>Stored as printed, on your disk. Recognized secrets are redacted when output is read, after it is rendered the way the terminal showed it. The rules know known formats, not every secret</td></tr>
+<tr><td><strong>Size per command</strong></td><td>1 MB by default; past that it keeps the start and the end</td><td>The first 1 MB and the last 4 MB</td></tr>
+<tr><td><strong>How long it is kept</strong></td><td>Until captured output passes its disk budget, 10% of the disk by default; then the oldest goes</td><td>200 commands per terminal, 30 days, 500 MB</td></tr>
+<tr><td><strong>Sync</strong></td><td>History syncs. Captured output "stays on your machine"</td><td>No sync. Recordings aren't uploaded</td></tr>
+<tr><td><strong>For you, not the agent</strong></td><td>An inspector and <code>atuin output search</code> in the terminal</td><td><kbd>⌃⌥⌘C</kbd> from any app, a panel of every terminal's recent commands, a notification when a long command ends</td></tr>
+<tr><td><strong>Platforms</strong></td><td>See <a href="https://docs.atuin.sh/">Atuin's documentation</a></td><td>macOS 14 or later</td></tr>
+</tbody></table></div>
+
+<h2 id="atuin">Choose Atuin when</h2>
+<ul>
+<li>You want shell history that follows you across machines. That is what Atuin is for, and Lastout has nothing like it.</li>
+<li>You work on Linux, or want one tool on every machine.</li>
+<li>You want open source, or you would rather a secret never reached the disk than be masked on the way out.</li>
+<li>Your agent only needs commands that have finished.</li>
+</ul>
+
+<h2 id="lastout">Choose Lastout when</h2>
+<ul>
+<li>The thing you want the agent to read is still running: a dev server, a watcher, a long build.</li>
+<li>Your logs are long and you want the agent to get the errors without paging through line ranges.</li>
+<li>You also paste into ChatGPT or Claude by hand and want one key for it from any app.</li>
+<li>You use full-screen programs and want their last screen.</li>
+</ul>
+
+<h2 id="both">Using both</h2>
+<p>Atuin for history and sync, Lastout for output, is a reasonable setup. The order of their lines in your shell's rc file matters in the current Lastout release; the <a href="known-issues.html">known issues</a> page says which order works.</p>
+
+<div class="cta">
+  <a class="btn primary" href="index.html?ref=guide-atuin">Download Lastout for macOS</a>
+  <a class="btn ghost" href="claude-code-terminal-output.html">Set it up with your agent</a>
+</div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Lastout · Rocha Tech LLC</span>
+    <span class="links">
+      <a href="terms.html">Terms of Sale</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="eula.html">EULA</a>
+      <a href="known-issues.html">Known issues</a>
+      <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>
+    </span>
+  </footer>
+</div>
+<script defer src="analytics.js"></script>
+</body>
+</html>

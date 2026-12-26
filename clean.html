@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- What a visitor pastes here may hold secrets. The page runs clean.js and the WebAssembly module it loads from this
+     site, and its scripts may fetch from this site only (that module). It loads no analytics: site/test/clean.test.mjs. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean terminal output before you paste it into an AI — Lastout</title>
+<meta name="description" content="Free tool: paste a build log or any command's output and get short Markdown with recognized secrets masked, ready for ChatGPT or Claude. Runs in your browser; what you paste is not uploaded.">
+<link rel="canonical" href="https://lastout.dev/clean.html">
+<link rel="alternate" hreflang="en" href="https://lastout.dev/clean.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lastout.dev/clean.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://lastout.dev/clean.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lastout">
+<meta property="og:url" content="https://lastout.dev/clean.html">
+<meta property="og:title" content="Clean terminal output before you paste it into an AI — Lastout">
+<meta property="og:description" content="Free tool: paste a build log or any command's output and get short Markdown with recognized secrets masked, ready for ChatGPT or Claude. Runs in your browser; what you paste is not uploaded.">
+<meta property="og:image" content="https://lastout.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded as print and switched on when it arrives: a stylesheet link would hold the whole page blank (up to 75 s) where Google is unreachable. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" id="fonts">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lastout terminal output cleaner",
+  "url": "https://lastout.dev/clean.html",
+  "description": "Paste a build log or any command's output and get short Markdown with recognized secrets masked, ready for ChatGPT or Claude. Runs in the browser; what you paste is not uploaded.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "inLanguage": ["en", "zh-CN"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Lastout", "url": "https://lastout.dev/" }
+}
+</script>
+<style>
+/* The tool. Tokens and the rest of the page come from page.css. */
+.lede { margin-top: 22px; max-width: 760px; font-size: 19px; line-height: 1.55; color: #cfcabe; }
+.lede strong { color: var(--paper); font-weight: 600; }
+.tool { margin-top: 36px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.bar .grow { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font: 600 13px var(--sans); }
+.seg button { appearance: none; border: 0; background: none; color: var(--muted); padding: 8px 16px; cursor: pointer; font: inherit; }
+.seg button[aria-pressed="true"] { background: var(--mint); color: var(--mint-ink); }
+.seg button:focus-visible, .linkish:focus-visible, .pane textarea:focus-visible, .cmd input:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.linkish { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; font: 500 14px var(--sans); color: var(--mint); text-decoration: underline; text-decoration-color: rgba(116, 217, 191, 0.4); text-underline-offset: 3px; }
+.cmd { margin-top: 18px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; background: #0a0b0f; padding: 0 16px; }
+.cmd span { flex: none; font: 500 13px var(--mono); color: var(--dim); }
+.cmd input { flex: 1; min-width: 0; border: 0; background: none; color: var(--paper); font: 500 14px var(--mono); padding: 13px 0; }
+.cmd input::placeholder, .pane textarea::placeholder { color: #6f7180; }
+.panes { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pane { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: #0a0b0f; overflow: hidden; }
+.pane.out { border-color: rgba(116, 217, 191, 0.35); }
+.pane header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); background: var(--ink-2); }
+.pane h2 { font: 600 13px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pane.out h2 { color: var(--mint); }
+.pane textarea { flex: 1 0 auto; width: 100%; height: 440px; resize: vertical; border: 0; background: none; color: #d9d4c8; font: 400 13px/1.55 var(--mono); padding: 14px 16px; white-space: pre; overflow: auto; tab-size: 4; }
+.pane.drop { border-color: var(--mint); }
+.stats { margin-top: 14px; min-height: 26px; font: 500 14px var(--mono); color: var(--muted); }
+.stats b { color: var(--paper); font-weight: 500; }
+.stats .hit { color: var(--amber); }
+.stats .bad { color: var(--red); }
+.proof { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.proof div { border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2); padding: 20px 22px; }
+.proof h3 { font: 600 17px/1.3 var(--sans); color: var(--paper); }
+.proof p { margin-top: 8px; font-size: 15px; color: #bdb8ac; }
+.cta { margin-top: 56px; border: 1px solid rgba(116, 217, 191, 0.35); border-radius: 18px; background: linear-gradient(135deg, rgba(116, 217, 191, 0.08), transparent 60%), var(--ink-2); padding: 34px 36px; }
+.cta h2 { font: 400 clamp(28px, 3.4vw, 38px)/1.1 var(--serif); letter-spacing: -0.01em; }
+.cta h2 em { color: var(--mint); }
+.cta p { margin-top: 14px; max-width: 720px; color: #cfcabe; }
+.cta .actions { margin-top: 24px; }
+article.narrow { margin-top: 56px; }
+@media (max-width: 860px) {
+  .panes, .proof { grid-template-columns: 1fr; }
+  .pane textarea { height: 300px; }
+  .cta { padding: 26px 22px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html" data-lang-link><img src="icon.png" alt="">Lastout</a>
+    <div class="links">
+      <a href="clean.html" data-lang-link aria-current="page"><span data-ui="en">Clean output</span><span lang="zh-CN" data-ui="zh" hidden>清理输出</span></a>
+      <a href="index.html#pricing" data-lang-link><span data-ui="en">Pricing</span><span lang="zh-CN" data-ui="zh" hidden>价格</span></a>
+      <a href="known-issues.html" data-lang-link><span data-ui="en">Known issues</span><span lang="zh-CN" data-ui="zh" hidden>已知问题</span></a>
+      <a href="privacy.html" data-lang-link><span data-ui="en">Privacy</span><span lang="zh-CN" data-ui="zh" hidden>隐私</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="label"><span data-ui="en">Free tool</span><span lang="zh-CN" data-ui="zh" hidden>免费工具</span></div>
+    <h1 data-ui="en">Clean terminal output <em>before you paste it.</em></h1>
+    <h1 lang="zh-CN" data-ui="zh" hidden>贴给 AI 之前，<em>先把终端输出清理一遍。</em></h1>
+    <p class="lede" data-ui="en">Paste a build log or any command's output. Recognized secrets are masked, repeats and the uneventful middle are cut, and what's left is Markdown for ChatGPT, Claude or a bug report. <strong>It runs in this tab: what you paste is not uploaded.</strong></p>
+    <p class="lede" lang="zh-CN" data-ui="zh" hidden>把构建日志或任何命令的输出贴进来：识别出的密钥会被遮盖，重复的行和中间没有信息的部分会被删掉，剩下的是可以直接贴给 ChatGPT、Claude 或写进 bug 报告的 Markdown。<strong>全部在这个标签页里完成，你贴的内容不会上传。</strong></p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+
+    <noscript><p class="meta">This tool needs JavaScript and WebAssembly: the cleaning runs in your browser, not on a server. · 这个工具需要 JavaScript 和 WebAssembly：清理在你的浏览器里完成，不经过服务器。</p></noscript>
+
+    <section class="tool" id="tool" aria-labelledby="tool-title">
+      <h2 class="sr" id="tool-title"><span data-ui="en">The cleaner</span><span lang="zh-CN" data-ui="zh" hidden>清理工具</span></h2>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Mode" id="modes">
+          <button type="button" data-mode="0" aria-pressed="true"><span data-ui="en">Smart</span><span lang="zh-CN" data-ui="zh" hidden>精简</span></button>
+          <button type="button" data-mode="1" aria-pressed="false"><span data-ui="en">Full</span><span lang="zh-CN" data-ui="zh" hidden>完整</span></button>
+          <button type="button" data-mode="2" aria-pressed="false"><span data-ui="en">Errors only</span><span lang="zh-CN" data-ui="zh" hidden>只看报错</span></button>
+        </div>
+        <span class="grow"></span>
+        <button type="button" class="linkish" id="example"><span data-ui="en">Try an example</span><span lang="zh-CN" data-ui="zh" hidden>试一个例子</span></button>
+        <button type="button" class="linkish" id="open"><span data-ui="en">Open a log file</span><span lang="zh-CN" data-ui="zh" hidden>打开日志文件</span></button>
+        <button type="button" class="linkish" id="clear"><span data-ui="en">Clear</span><span lang="zh-CN" data-ui="zh" hidden>清空</span></button>
+        <input type="file" id="file" hidden>
+      </div>
+      <label class="cmd">
+        <span data-ui="en">command (optional) $</span><span lang="zh-CN" data-ui="zh" hidden>命令（可不填）$</span>
+        <input type="text" id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="pnpm build">
+      </label>
+      <div class="panes">
+        <div class="pane in" id="in-pane">
+          <header><h2><label for="in"><span data-ui="en">Terminal output</span><span lang="zh-CN" data-ui="zh" hidden>终端输出</span></label></h2></header>
+          <textarea id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ph-en="Paste output here, or drop a log file. It is read in this tab and sent nowhere." data-ph-zh="把输出贴到这里，或把日志文件拖进来。内容只在这个标签页里读取，不会发到任何地方。" placeholder="Paste output here, or drop a log file. It is read in this tab and sent nowhere."></textarea>
+        </div>
+        <div class="pane out">
+          <header>
+            <h2><label for="out"><span data-ui="en">Cleaned Markdown</span><span lang="zh-CN" data-ui="zh" hidden>清理后的 Markdown</span></label></h2>
+            <button type="button" class="btn primary small" id="copy" disabled><span data-ui="en">Copy</span><span lang="zh-CN" data-ui="zh" hidden>复制</span></button>
+          </header>
+          <textarea id="out" readonly spellcheck="false" aria-describedby="stats"></textarea>
+        </div>
+      </div>
+      <p class="stats" id="stats" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <h2 class="sr" id="proof-title"><span data-ui="en">Why it is safe to paste here</span><span lang="zh-CN" data-ui="zh" hidden>为什么可以放心贴在这里</span></h2>
+      <div>
+        <h3 data-ui="en">Nothing you paste is uploaded</h3>
+        <h3 lang="zh-CN" data-ui="zh" hidden>你贴的内容不上传</h3>
+        <p data-ui="en">The cleaning is a WebAssembly module running in your browser. Once the page has loaded it works with the network off: disconnect and try it.</p>
+        <p lang="zh-CN" data-ui="zh" hidden>清理由一个在你浏览器里运行的 WebAssembly 模块完成。页面加载完之后断网也能用：可以断开网络试一次。</p>
+      </div>
+      <div>
+        <h3 data-ui="en">No analytics on this page</h3>
+        <h3 lang="zh-CN" data-ui="zh" hidden>这个页面不做访问统计</h3>
+        <p data-ui="en">This page loads no visit counter and stores nothing you paste, not even in this browser. Its content policy lets its script load files from lastout.dev and nothing else.</p>
+        <p lang="zh-CN" data-ui="zh" hidden>这个页面不加载访问统计，你贴的内容也不保存，连这个浏览器里都不留。页面的内容安全策略只允许脚本从 lastout.dev 加载文件，别的地方都连不了。</p>
+      </div>
+      <div>
+        <h3 data-ui="en">Read it before you paste it on</h3>
+        <h3 lang="zh-CN" data-ui="zh" hidden>贴出去之前再看一眼</h3>
+        <p data-ui="en">Masking knows formats, not every secret: a password with no label around it looks like any other word. Look over the result first.</p>
+        <p lang="zh-CN" data-ui="zh" hidden>遮盖靠的是格式，不是认得每一个密钥：前后没有任何标记的密码，看起来和普通单词没有区别。贴出去之前先过一遍结果。</p>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title" data-ui="en">Skip the copying. <em>Lastout does this for every command.</em></h2>
+      <h2 lang="zh-CN" data-ui="zh" hidden>连复制这一步都省掉：<em>Lastout 对每条命令都这样处理。</em></h2>
+      <p data-ui="en">Lastout is a macOS menu bar app and command line. It records each command's output in your terminals, so there is nothing to select or scroll back for: press ⌃⌥⌘C in any app and the last command's output is on your clipboard, cleaned by the same code as this page. Coding agents can read it through a built-in MCP server.</p>
+      <p lang="zh-CN" data-ui="zh" hidden>Lastout 是一个 macOS 菜单栏 App 加命令行。它记录终端里每条命令的输出，不用再往回翻、再去选中：在任何 App 里按 ⌃⌥⌘C，上一条命令的输出就在剪贴板里，用的是和这个页面同一套清理代码。编程 Agent 可以通过内置的 MCP 服务器读取它。</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html?ref=clean-tool" data-lang-link><span data-ui="en">See Lastout for Mac</span><span lang="zh-CN" data-ui="zh" hidden>了解 Lastout for Mac</span></a>
+      </div>
+    </section>
+
+    <article class="narrow" lang="en" data-doc="en">
+      <h2>What it does to your output</h2>
+      <ul>
+        <li><strong>Masks recognized secrets.</strong> API keys and tokens in known formats (GitHub, GitLab, AWS, Google, Stripe, Slack, npm, PyPI, OpenAI-style <code>sk-</code> keys, JWTs and more), private key blocks, passwords inside URLs, <code>Authorization</code> and <code>Cookie</code> headers, one-time-password secrets, and values assigned to names such as <code>PASSWORD=</code>, <code>API_KEY=</code> or <code>--token</code>. Each becomes <code>[REDACTED:…]</code> with the rule's name.</li>
+        <li><strong>Collapses repeats.</strong> A line printed 400 times becomes one line with <code>(×400)</code>.</li>
+        <li><strong>Keeps what an AI needs.</strong> In <em>Smart</em> mode a long log is cut to its first lines, its last lines and the lines around every error and warning, with a marker where lines were left out. Short output passes through whole.</li>
+        <li><strong>Replays terminal codes.</strong> A log saved from CI often carries colour codes and progress bars redrawn with carriage returns. They are replayed the way a terminal shows them, so you get the final text, not the escape sequences.</li>
+        <li><strong>Wraps it as Markdown.</strong> The command, if you gave one, then the output in a code fence, then a note saying how many lines are shown.</li>
+      </ul>
+      <h2>Questions</h2>
+      <h3>Is my log sent to a server?</h3>
+      <p>No. The page is static files from lastout.dev. The module that does the work imports nothing from the browser: it is handed your text and hands text back, and has no way to open a connection. The page's script fetches that module once and makes no other request. You can watch the Network tab of your browser's developer tools while you paste.</p>
+      <h3>Is this the same cleaning Lastout does?</h3>
+      <p>Yes: the redaction and trimming code of the app, compiled to WebAssembly. The app adds what a web page can't: it records the output itself, knows each command's exit code and directory, lets you add your own patterns, and hands the result to your clipboard or to a coding agent.</p>
+      <h3>How large a log can I paste?</h3>
+      <p>A few megabytes are cleaned in a second or two. Tens of megabytes work too, but take several seconds, during which the page doesn't respond. <em>Smart</em> mode aims for about 20,000 characters, a size chat models read comfortably.</p>
+      <h3>What is not masked?</h3>
+      <p>Anything that doesn't look like a secret: a password printed on a line of its own, an internal hostname, a customer's name or email address. The tool masks credentials in formats it knows; it does not remove personal data.</p>
+    </article>
+    <article class="narrow" lang="zh-CN" data-doc="zh" hidden>
+      <h2>它对你的输出做了什么</h2>
+      <ul>
+        <li><strong>遮盖识别出的密钥。</strong>已知格式的 API key 和令牌（GitHub、GitLab、AWS、Google、Stripe、Slack、npm、PyPI、OpenAI 那类 <code>sk-</code> 开头的 key、JWT 等）、私钥块、URL 里的密码、<code>Authorization</code> 和 <code>Cookie</code> 请求头、一次性密码的种子，以及赋给 <code>PASSWORD=</code>、<code>API_KEY=</code>、<code>--token</code> 这类名字的值。每一处都换成带规则名的 <code>[REDACTED:…]</code>。</li>
+        <li><strong>合并重复行。</strong>同一行打印了 400 次，只留一行，后面标 <code>(×400)</code>。</li>
+        <li><strong>留下 AI 需要的部分。</strong>「精简」模式下，长日志只保留开头、结尾，以及每一处报错和警告前后的几行，删掉的地方有标记。短输出原样保留。</li>
+        <li><strong>还原终端控制码。</strong>从 CI 存下来的日志常带着颜色代码和用回车重画的进度条。页面按终端显示它们的方式重放一遍，你拿到的是最后显示的文字，不是一串转义字符。</li>
+        <li><strong>包成 Markdown。</strong>先是命令（如果你填了），然后是代码块里的输出，最后注明显示了多少行。</li>
+      </ul>
+      <h2>常见问题</h2>
+      <h3>我的日志会发到服务器吗？</h3>
+      <p>不会。这个页面是 lastout.dev 上的静态文件。干活的那个模块不从浏览器导入任何功能：页面把文字交给它，它把文字交回来，它没有办法发起网络连接。页面的脚本只把这个模块取一次，此外不发任何请求。粘贴的时候可以打开浏览器开发者工具的 Network 面板看。</p>
+      <h3>这和 Lastout 的清理是同一套吗？</h3>
+      <p>是：App 的脱敏和精简代码，编译成了 WebAssembly。App 多出来的是网页做不到的部分：它自己记录输出，知道每条命令的退出码和目录，可以加你自己的规则，并且把结果直接放进剪贴板或交给编程 Agent。</p>
+      <h3>能贴多大的日志？</h3>
+      <p>几 MB 的日志一两秒清理完。几十 MB 也可以，但要等几秒，这期间页面没有反应。「精简」模式把结果控制在两万字符左右，聊天模型读起来不吃力。</p>
+      <h3>哪些内容不会被遮盖？</h3>
+      <p>看起来不像密钥的都不会：单独打印在一行的密码、内部主机名、客户的姓名或邮箱。这个工具遮盖的是它认得的格式的凭据，不负责去掉个人信息。</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>Lastout · Rocha Tech LLC</span>
+    <span class="links">
+      <a href="terms.html" data-lang-link><span data-ui="en">Terms of Sale</span><span lang="zh-CN" data-ui="zh" hidden>销售条款</span></a>
+      <a href="refund.html" data-lang-link><span data-ui="en">Refund Policy</span><span lang="zh-CN" data-ui="zh" hidden>退款政策</span></a>
+      <a href="privacy.html" data-lang-link><span data-ui="en">Privacy</span><span lang="zh-CN" data-ui="zh" hidden>隐私</span></a>
+      <a href="eula.html" data-lang-link><span data-ui="en">EULA</span><span lang="zh-CN" data-ui="zh" hidden>许可协议</span></a>
+      <a href="known-issues.html" data-lang-link><span data-ui="en">Known issues</span><span lang="zh-CN" data-ui="zh" hidden>已知问题</span></a>
+      <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>
+    </span>
+  </footer>
+</div>
+
+<script src="clean.js"></script>
+</body>
+</html>

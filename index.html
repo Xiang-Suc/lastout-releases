@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Lastout">
 <meta property="og:url" content="https://lastout.dev/">
 <meta property="og:title" content="Lastout: copy terminal output for ChatGPT &amp; Claude on macOS">
-<meta property="og:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS, $29 once, free for 14 days.">
+<meta property="og:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS. Free version; Pro is $29 once.">
 <meta property="og:image" content="https://lastout.dev/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Lastout: the last thing your terminal said, ready to paste. ⌃⌥⌘C.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lastout: copy terminal output for ChatGPT &amp; Claude on macOS">
-<meta name="twitter:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS, $29 once, free for 14 days.">
+<meta name="twitter:description" content="Press ⌃⌥⌘C in any app: the last command's output lands on your clipboard, cleaned up for an LLM, recognized secrets redacted. macOS. Free version; Pro is $29 once.">
 <meta name="twitter:image" content="https://lastout.dev/og.jpg">
 <!-- What search engines and AI answers read about the product; the FAQ answers repeat the #faq section, change them together. -->
 <script type="application/ld+json">
@@ -94,7 +94,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "$29 once, no subscription: one person, up to 2 Macs, every update for a year. Try it free for 14 days without a card; there is also a 14-day money-back guarantee. It needs macOS 14 or later."
+      "text": "There is a free version, and Pro is $29 once, no subscription: one person, up to 2 Macs, every update for a year. Every Pro feature is free for 14 days without a card; after that the free version keeps copying your last finished command. Pro has a 14-day money-back guarantee. It needs macOS 14 or later."
      }
     }
    ]
@@ -261,6 +261,11 @@
   .grid3 { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .grid4 { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .cell { background: var(--ink); padding: 34px 30px 38px; }
+  .cell img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 26px; }
+  .shot { margin: 56px 0 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+  .shot figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; text-align: center; }
+  .shot + .grid4 { margin-top: 28px; }
   .cell .n { font: 400 54px/1 var(--serif); color: var(--dim); }
   .cell h3 { margin-top: 22px; font: 600 20px var(--sans); letter-spacing: -0.01em; }
   .cell p { margin-top: 10px; color: var(--muted); font-size: 16px; }
@@ -292,7 +297,9 @@
   /* pricing: one card, centred under a centred heading */
   #pricing .label, #pricing h2 { text-align: center; margin-left: auto; margin-right: auto; }
   #pricing h2 { max-width: none; }
-  .plans { margin-top: 56px; display: flex; justify-content: center; }
+  .plans { margin-top: 56px; display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: 20px; }
+  .plan.free { flex: 1 1 300px; max-width: 380px; }
+  .plan.paid { flex: 1 1 480px; }
   .plan { width: 100%; max-width: 660px; border: 1px solid var(--line); border-radius: 18px; background: var(--ink-2); padding: 36px 36px 34px; position: relative; overflow: hidden; }
   .plan.paid { border-color: rgba(116, 217, 191, 0.45); box-shadow: 0 30px 80px -40px rgba(116, 217, 191, 0.35); }
   .plan .name { font: 600 15px var(--sans); color: var(--muted); }
@@ -362,7 +369,7 @@
 <main>
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><img src="icon.png" alt="">Lastout</a>
+    <a class="brand" href="#"><img src="icon.png" alt="Lastout logo" aria-hidden="true">Lastout</a>
     <div class="links">
       <a href="#how"><span data-doc="en">How it works</span><span data-doc="zh" hidden>工作原理</span></a>
       <a href="#agents"><span data-doc="en">Agents</span><span data-doc="zh" hidden>编程 Agent</span></a>
@@ -386,7 +393,7 @@
       <p class="lede rise d2">Press a key in any app and the previous command's output is on your clipboard — progress bars gone, errors kept, recognized secrets masked — ready for ChatGPT, Claude, or a teammate. Even while the command is still running.</p>
       <div class="cta rise d3">
         <a class="btn primary" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">Download for macOS</a>
-        <a class="btn ghost" href="#pricing">$29, free for 14 days</a>
+        <a class="btn ghost" href="#pricing">Free, or $29 once for Pro</a>
         <a class="watch" data-watch href="#film-en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch the 75-second film</a>
         <span class="keys">or type <kbd>lo</kbd> &nbsp;·&nbsp; anywhere <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd></span>
       </div>
@@ -435,7 +442,7 @@ error TS2322: Type 'string' is not assignable
       <p class="lede rise d2">在任何 App 里按一下快捷键，上一条命令的输出就进了剪贴板：进度条去掉，错误留下，识别出的密钥先遮盖，直接贴给 ChatGPT、Claude 或同事。命令还没跑完也能复制。</p>
       <div class="cta rise d3">
         <a class="btn primary" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">下载 macOS 版</a>
-        <a class="btn ghost" href="#pricing">$29，先免费试用 14 天</a>
+        <a class="btn ghost" href="#pricing">免费版，或 $29 买断专业版</a>
         <a class="watch" data-watch href="#film-zh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>看 75 秒介绍片</a>
         <span class="keys">或在终端输入 <kbd>lo</kbd> &nbsp;·&nbsp; 任何地方按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd></span>
       </div>
@@ -588,23 +595,31 @@ error TS2322: Type 'string' is not assignable
   <div class="wrap" data-doc="en">
     <div class="label">On your Mac</div>
     <h2>Four ways to keep it <em>one glance away.</em></h2>
+    <figure class="shot">
+      <img src="media/shot-panel.webp" width="1600" height="933" loading="lazy" decoding="async" alt="The Lastout terminals panel: three terminals with their recent commands on the left; on the right the output of pnpm dev, cut from 4,174 lines to 273, with the error line highlighted and a GitHub token redacted.">
+      <figcaption>Every terminal on the left, the output you need on the right: 4,174 lines cut to 273, the error marked, the token redacted.</figcaption>
+    </figure>
     <div class="grid4">
       <div class="cell">
+        <img src="media/shot-island.webp" width="640" height="400" loading="lazy" decoding="async" alt="The strip beside the notch, opened into the list of terminals and their commands.">
         <div class="n">07</div>
         <h3>Beside the notch</h3>
         <p>A Dynamic Island–style strip shows what runs and how the last command went. Hover it and it grows into every terminal.</p>
       </div>
       <div class="cell">
+        <img src="media/shot-bubble.webp" width="640" height="400" loading="lazy" decoding="async" alt="The floating bubble: a small dark pill showing two running commands and the latest one, pnpm dev.">
         <div class="n">08</div>
         <h3>A bubble anywhere</h3>
         <p>A small pill floats above every app. Drag it wherever it stays out of your way; it opens toward the side with room.</p>
       </div>
       <div class="cell">
+        <img src="media/shot-dock.webp" width="640" height="400" loading="lazy" decoding="async" alt="The tab on the right edge of the screen, opened to the three latest commands with their exit codes and times.">
         <div class="n">09</div>
         <h3>A tab on the edge</h3>
         <p>A slim tab grows out of the side of the screen. Rest on it for the latest commands; grab its grip to move it.</p>
       </div>
       <div class="cell">
+        <img src="media/shot-menubar.webp" width="640" height="400" loading="lazy" decoding="async" alt="The terminals panel opened in the middle of the screen from the menu bar.">
         <div class="n">10</div>
         <h3>Or just the menu bar</h3>
         <p>Nothing on screen at all: the menu bar icon, and <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> opens the terminals in the middle.</p>
@@ -614,23 +629,31 @@ error TS2322: Type 'string' is not assignable
   <div class="wrap" lang="zh-CN" data-doc="zh" hidden>
     <div class="label">在你的 Mac 上</div>
     <h2><span>四种摆法，</span><em>抬眼就能看到。</em></h2>
+    <figure class="shot">
+      <img src="media/shot-panel.webp" width="1600" height="933" loading="lazy" decoding="async" alt="Lastout 的终端面板：左边是三个终端和各自最近的命令；右边是 pnpm dev 的输出，从 4,174 行精简到 273 行，报错行高亮，GitHub token 已脱敏。">
+      <figcaption>左边是每个终端，右边是你要的那段输出：4,174 行精简成 273 行，报错标出来，token 已脱敏。</figcaption>
+    </figure>
     <div class="grid4">
       <div class="cell">
+        <img src="media/shot-island.webp" width="640" height="400" loading="lazy" decoding="async" alt="刘海旁边的细条展开后，列出每个终端和它的命令。">
         <div class="n">07</div>
         <h3>刘海旁边</h3>
         <p>灵动岛样式的一条细条，显示正在跑什么、上一条命令结果如何。鼠标移上去，它就展开，列出每个终端。</p>
       </div>
       <div class="cell">
+        <img src="media/shot-bubble.webp" width="640" height="400" loading="lazy" decoding="async" alt="悬浮气泡：一个深色的小胶囊，显示有两条命令在跑，最新的一条是 pnpm dev。">
         <div class="n">08</div>
         <h3>随处摆放的气泡</h3>
         <p>一个小气泡浮在所有 App 之上。拖到不碍事的地方；它会朝有空间的一侧展开。</p>
       </div>
       <div class="cell">
+        <img src="media/shot-dock.webp" width="640" height="400" loading="lazy" decoding="async" alt="屏幕右侧边缘的标签展开后，显示最近三条命令的退出码和耗时。">
         <div class="n">09</div>
         <h3>屏幕边缘的标签</h3>
         <p>屏幕侧边伸出一个细长的标签。鼠标停在上面就能看到最新的命令；抓住把手可以挪位置。</p>
       </div>
       <div class="cell">
+        <img src="media/shot-menubar.webp" width="640" height="400" loading="lazy" decoding="async" alt="从菜单栏在屏幕中央打开的终端面板。">
         <div class="n">10</div>
         <h3>或者只用菜单栏</h3>
         <p>屏幕上什么都不放：只有菜单栏图标，按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> 在屏幕中央打开终端面板。</p>
@@ -724,7 +747,7 @@ error TS2322: Type 'string' is not assignable
       </div>
       <div class="qa">
         <h3>How much does it cost?</h3>
-        <p>$29 once, no subscription: one person, up to 2 Macs, every update for a year. Try it free for 14 days without a card; there is also a 14-day money-back guarantee. It needs macOS 14 or later.</p>
+        <p>There is a free version, and Pro is $29 once, no subscription: one person, up to 2 Macs, every update for a year. Every Pro feature is free for 14 days without a card; after that the free version keeps copying your last finished command. Pro has a 14-day money-back guarantee. It needs macOS 14 or later.</p>
       </div>
     </div>
   </div>
@@ -754,7 +777,7 @@ error TS2322: Type 'string' is not assignable
       </div>
       <div class="qa">
         <h3>多少钱？</h3>
-        <p>$29 一次付清，没有订阅：一人使用，最多 2 台 Mac，一年内的所有更新。先免费试用 14 天，不用绑卡；购买后 14 天内可以无理由退款。需要 macOS 14 或更高版本。</p>
+        <p>有免费版；专业版 $29 一次付清，没有订阅：一人使用，最多 2 台 Mac，一年内的所有更新。专业版的全部功能先免费试用 14 天，不用绑卡；之后免费版仍可复制最近一条已结束的命令。专业版购买后 14 天内可以无理由退款。需要 macOS 14 或更高版本。</p>
       </div>
     </div>
   </div>
@@ -763,28 +786,41 @@ error TS2322: Type 'string' is not assignable
 <section id="pricing">
   <div class="wrap" data-doc="en">
     <div class="label">Pricing</div>
-    <h2>One price. <em>No subscription.</em></h2>
+    <h2>Free to keep. <em>Pro once, no subscription.</em></h2>
     <div class="plans">
+      <div class="plan free">
+        <div class="name">Free</div>
+        <div class="price"><b>$0</b><span>after the 14-day Pro trial · no card</span></div>
+        <ul>
+          <li><b>⌃⌥⌘C</b> from any app copies the last finished command's output, cleaned up, with recognized secrets redacted</li>
+          <li>A notification when a long command finishes or fails, with a Copy button</li>
+          <li>The <code>lo</code> command line, except <code>lo mcp</code>, <code>lo search</code>, <code>lo save</code> and <code>lssh</code></li>
+        </ul>
+        <div class="cta">
+          <a class="btn ghost" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">Download Lastout</a>
+        </div>
+      </div>
       <div class="plan paid">
-        <div class="name">Lastout for Mac</div>
+        <div class="name">Lastout Pro</div>
         <div class="price"><b>$29</b><span>one-time · USD · nothing renews</span></div>
         <ul>
           <li><code>lo mcp</code> for coding agents: Claude Code, Codex and Cursor read what ran in your terminals, with recognized secrets redacted</li>
-          <li>The Mac app: <b>⌃⌥⌘C</b> from any app, the <b>⌃⌥⌘L</b> picker across your terminals, a Copy button when a long command finishes, and the island, bubble, side dock or menu bar</li>
-          <li>The whole <code>lo</code> command line: <code>lo</code> copies the last command's output, cleaned up and with recognized secrets redacted, and <code>--running</code> copies one that's still going</li>
-          <li><code>lssh</code> for remote hosts, <code>lo save</code> for commands worth keeping</li>
+          <li>Copy a command that's still running, and get an alert when it prints an error while you're in another app</li>
+          <li>The <b>⌃⌥⌘L</b> picker for older commands across your terminals, several at once, in Full or Errors-only as well as Smart</li>
+          <li><code>lssh</code> for remote hosts, <code>lo search</code>, and <code>lo save</code> for commands worth keeping</li>
+          <li>Everything in Free</li>
           <li>One person, up to <b>2 Macs</b></li>
           <li>Every update for <b>one year</b>; Lastout keeps working after that, as long as it can reach the license server once a day</li>
           <li>Try it free for <b>14 days</b> first, no card needed</li>
           <li>14-day money-back guarantee</li>
         </ul>
         <div class="cta">
-          <a class="btn primary" data-buy role="button" href="#pricing">Buy Lastout — $29</a>
+          <a class="btn primary" data-buy role="button" href="#pricing">Buy Lastout Pro — $29</a>
           <a class="btn ghost" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">Download the trial</a>
         </div>
         <p class="buy-note" data-buy-note aria-live="polite"></p>
         <noscript><p class="buy-note">Buying opens Paddle's checkout, which needs JavaScript. Turn it on for this page, or write to support@lastout.dev.</p></noscript>
-        <p class="fine">Checks your license online about every 15 minutes. Offline for over a day, the App's copying and <code>lo</code> mcp, search, save and lssh pause until it reconnects; recording and plain <code>lo</code> keep working. Should we ever shut the license server down, we'll first publish a version that doesn't need it, free for everyone who bought a license (<a href="eula.html">EULA</a>, section 3).</p>
+        <p class="fine">Checks your license online about every 15 minutes. Offline for over a day, the Pro features pause until it reconnects; recording, the free version and plain <code>lo</code> keep working. Should we ever shut the license server down, we'll first publish a version that doesn't need it, free for everyone who bought a license (<a href="eula.html">EULA</a>, section 3).</p>
         <p class="fine">Prices in USD; sales tax or VAT may be added at checkout depending on your country. Orders are processed by Paddle.com Market Ltd, our merchant of record, under the <a href="terms.html">Terms of Sale</a>, the <a href="refund.html">Refund Policy</a> and the <a href="eula.html">EULA</a>.</p>
         <p class="fine">Requires macOS 14 or later. Questions before you buy: <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>.</p>
       </div>
@@ -792,28 +828,41 @@ error TS2322: Type 'string' is not assignable
   </div>
   <div class="wrap" lang="zh-CN" data-doc="zh" hidden>
     <div class="label">价格</div>
-    <h2><span>一次付清，</span><em>没有订阅。</em></h2>
+    <h2><span>免费版一直能用，</span><em>专业版一次付清，没有订阅。</em></h2>
     <div class="plans">
+      <div class="plan free">
+        <div class="name">免费版</div>
+        <div class="price"><b>$0</b><span>14 天专业版试用之后 · 不用绑卡</span></div>
+        <ul>
+          <li>在任何 App 里按 <b>⌃⌥⌘C</b>，复制最近一条已结束命令整理好的输出，识别到的密钥已遮盖</li>
+          <li>长命令跑完或失败时发通知，通知上有「复制」按钮</li>
+          <li><code>lo</code> 命令行，<code>lo mcp</code>、<code>lo search</code>、<code>lo save</code> 和 <code>lssh</code> 除外</li>
+        </ul>
+        <div class="cta">
+          <a class="btn ghost" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">下载 Lastout</a>
+        </div>
+      </div>
       <div class="plan paid">
-        <div class="name">Lastout for Mac</div>
+        <div class="name">Lastout 专业版</div>
         <div class="price"><b>$29</b><span>一次性付款 · 美元 · 不会自动扣费</span></div>
         <ul>
           <li><code>lo mcp</code> 接入编程 Agent：Claude Code、Codex、Cursor 直接读你终端里跑过的命令和输出，识别到的密钥已遮盖</li>
-          <li>Mac App：在任何 App 里按 <b>⌃⌥⌘C</b> 复制，按 <b>⌃⌥⌘L</b> 从所有终端里挑命令，长命令跑完时通知上有「复制」按钮，还有灵动岛、气泡、侧边停靠或菜单栏几种摆法</li>
-          <li>完整的 <code>lo</code> 命令行：<code>lo</code> 复制上一条命令整理好、遮盖过识别到的密钥的输出，<code>--running</code> 复制还没跑完的命令</li>
-          <li><code>lssh</code> 用于远程主机，<code>lo save</code> 收藏值得留下的命令</li>
+          <li>复制还在运行的命令；你在别的 App 时，运行中的命令一报错就通知你</li>
+          <li>按 <b>⌃⌥⌘L</b> 从所有终端里挑更早的命令，可以一次复制几条，除了精简还有完整和只看报错两种输出</li>
+          <li><code>lssh</code> 用于远程主机，<code>lo search</code> 搜索，<code>lo save</code> 收藏值得留下的命令</li>
+          <li>免费版的全部功能</li>
           <li>一人使用，最多 <b>2 台 Mac</b></li>
           <li><b>一年</b>内的所有更新；一年后 Lastout 照常可用，只要每天能连一次授权服务器</li>
           <li>先免费试用 <b>14 天</b>，不用绑卡</li>
           <li>14 天内无理由退款</li>
         </ul>
         <div class="cta">
-          <a class="btn primary" data-buy role="button" href="#pricing">购买 Lastout — $29</a>
+          <a class="btn primary" data-buy role="button" href="#pricing">购买 Lastout 专业版 — $29</a>
           <a class="btn ghost" data-download href="https://github.com/Xiang-Suc/lastout-releases/releases/latest">下载试用版</a>
         </div>
         <p class="buy-note" data-buy-note aria-live="polite"></p>
         <noscript><p class="buy-note">购买要打开 Paddle 的结账窗口，需要 JavaScript。请为这个页面开启它，或写信给 support@lastout.dev。</p></noscript>
-        <p class="fine">约每 15 分钟联网校验一次授权。离线超过一天，App 的复制和 <code>lo</code> 的 mcp、search、save、lssh 会暂停，联网后恢复；录制和普通 <code>lo</code> 命令不受影响。如果有一天我们关停授权服务器，会先发布一个不需要它的版本，买过授权的人免费获得（<a href="eula.html?lang=zh">EULA</a> 第 3 条）。</p>
+        <p class="fine">约每 15 分钟联网校验一次授权。离线超过一天，专业版功能会暂停，联网后恢复；录制、免费版和普通 <code>lo</code> 命令不受影响。如果有一天我们关停授权服务器，会先发布一个不需要它的版本，买过授权的人免费获得（<a href="eula.html?lang=zh">EULA</a> 第 3 条）。</p>
         <p class="fine">价格以美元计；视你所在的国家或地区，结账时可能另加销售税或增值税。订单由我们的代收商户 Paddle.com Market Ltd 处理，适用<a href="terms.html?lang=zh">销售条款</a>、<a href="refund.html?lang=zh">退款政策</a>和<a href="eula.html?lang=zh">最终用户许可协议（EULA）</a>。</p>
         <p class="fine">需要 macOS 14 或更高版本。购买前有疑问：<a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>。</p>
       </div>
@@ -831,6 +880,10 @@ error TS2322: Type 'string' is not assignable
       <a href="privacy.html" data-lang-link><span data-doc="en">Privacy</span><span data-doc="zh" hidden>隐私政策</span></a>
       <a href="eula.html" data-lang-link><span data-doc="en">EULA</span><span data-doc="zh" hidden>许可协议</span></a>
       <a href="known-issues.html" data-lang-link><span data-doc="en">Known issues</span><span data-doc="zh" hidden>已知问题</span></a>
+      <a href="clean.html" data-lang-link><span data-doc="en">Free tool: clean terminal output</span><span data-doc="zh" hidden>免费工具：清理终端输出</span></a>
+      <a href="claude-code-terminal-output.html"><span data-doc="en">Guide: Claude Code and your other terminals</span><span data-doc="zh" hidden>指南（英文）：让 Claude Code 读取其他终端</span></a>
+      <a href="copy-last-command-output-mac.html"><span data-doc="en">Guide: copy the last command's output</span><span data-doc="zh" hidden>指南（英文）：复制上一条命令的输出</span></a>
+      <a href="lastout-vs-atuin.html"><span data-doc="en">Lastout vs Atuin</span><span data-doc="zh" hidden>Lastout 和 Atuin 对比（英文）</span></a>
       <a data-support href="mailto:support@lastout.dev">support@lastout.dev</a>
     </span>
   </footer>
