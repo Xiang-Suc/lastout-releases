@@ -12,7 +12,7 @@ only what buying a license and checking the trial and the license need,
 described under *License checks* and *Buying a license*; for that data
 we are responsible (the data controller). Questions and requests: support@lastout.dev.
 
-Last updated: 2026-11-18.
+Last updated: 2026-12-20.
 
 ## What is recorded
 
@@ -95,8 +95,10 @@ check, and the license checks (below). Once a day (and when you choose
 at `github.com/Xiang-Suc/lastout-releases/releases/latest/download/appcast.xml`
 to see whether a newer version exists. That request carries no data
 about you or your machine beyond what any download does (Sparkle's
-system profiling is off), and an update is installed only after you
-agree, and only if its signature matches the key built into the app.
+system profiling is off). When a newer version exists, the app downloads
+it in the background and checks its signature against the key built into
+the app; it is installed only when you click *Update & Relaunch* or quit
+the app, and never if the signature doesn't match.
 No telemetry, no crash reports, no account. Output leaves the machine
 only when you, or a tool you run, ask for it:
 
@@ -115,7 +117,7 @@ only when you, or a tool you run, ask for it:
 - **License checks**: the app asks Lastout's license server (the
   address is in the app's Info.plist as `LastoutLicenseServer`; it is a
   Cloudflare Worker run by Lastout, its source is private) what this Mac
-  may do. At the first launch it starts the 14-day trial there, so that
+  may do. The 14-day trial starts when the server first responds, so that
   the trial runs on the server's clock and each Mac gets one; once you
   enter a license key it activates the key; and while the app runs it
   checks again about every 15 minutes, when the Mac wakes and when the
@@ -131,9 +133,10 @@ only when you, or a tool you run, ask for it:
   keychain and shows them in Settings. The app keeps the lease in your keychain and in
   `lease.json` (readable only by you) in the data directory, where `lo`
   reads it: `lo search`, `lo save`, `lo mcp` and `lssh` need a valid one,
-  and `lo` itself still sends nothing. Without the network the app keeps
-  working for a day after the last check, then copying waits until a
-  check succeeds. Nothing about your recordings goes with any of these
+  and `lo` itself still sends nothing. A day after the last successful
+  check, Pro features pause until the next successful check. Offline,
+  you can still record and use Smart mode to copy your last finished
+  command. Nothing about your recordings goes with any of these
   requests. Like any web request, each check shows your IP address to
   Cloudflare; the license server's code doesn't read or store it. A build
   with no server configured refuses every key and sends nothing.
@@ -284,10 +287,10 @@ day it checked in, whether or not you buy.
 That is used to email you the key, to show it once more on the page you
 land on after checkout (for 24 hours), to count the Macs a key is used
 on, to give each Mac one trial, and to stop a refunded key on the Macs
-it was activated on: once the refund is issued, the app there stops
-copying and `lo` stops its paid commands, within about 15 minutes on a
-Mac that is online with Lastout running and at most a day later on any
-other. A refund also ends the trial of those Macs. Apart from replies when
+it was activated on. After a refund, the app keeps free Smart copies
+available. Pro features and paid `lo` commands stop within about 15 minutes
+on a Mac running Lastout online and within a day on other Macs. A refund
+also ends the trial of those Macs. Apart from replies when
 you write to us, the email with your key is the only one we send: there
 is no newsletter or marketing list. If you enter your email at checkout
 and don't finish the purchase, Paddle may send you one reminder; that
@@ -323,8 +326,9 @@ app and the website reach the server over HTTPS.
 
 lastout.dev is a set of static pages served by GitHub Pages. It sets no
 cookies of its own and has no tracking pixels or ads. It counts visits
-with Cloudflare Web Analytics: the product page, the known-issues page
-and the legal pages (this one included) load a script from Cloudflare
+with Cloudflare Web Analytics: the product page, the guide pages, the
+known-issues page and the legal pages (this one included) load a script
+from Cloudflare
 (`static.cloudflareinsights.com`), which reports which page was opened,
 the site you came from and how fast the page loaded. From the request
 Cloudflare also derives the browser, operating system, device type and
